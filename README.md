@@ -1,92 +1,45 @@
-# 🌍 Alphabet Globe
+# Alphabet Globe
 
-A 3D interactive alphabet globe with hand gesture controls. Letters (GLB models) are arranged in a sphere using Fibonacci distribution. Navigate using hand gestures via your webcam.
+An interactive 3D educational experience that makes alphabet learning engaging through hand-tracking interactions. Letters are 3D models arranged on a sphere and navigated through the webcam using MediaPipe Hands. Demonstrated to 300+ students.
 
----
+## Features
 
-## 📁 Project Structure
+- **3D globe experience** — alphabet letters as 3D models on a sphere (Three.js, React Three Fiber, Drei)
+- **Hand-tracking navigation** — control the globe with your webcam via MediaPipe Hands
+- **Admin panel** — upload and manage `.glb` letter models through an Express + Multer backend
+- **Model serving** — uploaded GLB files served statically from the backend
+
+## Tech stack
+
+**Frontend:** React, Vite, Three.js, React Three Fiber, Drei, MediaPipe Hands  
+**Backend:** Node.js, Express, Multer
+
+## Project structure
+
+```text
+client/   # React frontend (Vite)
+  src/
+    components/  GlobeView, AdminPanel, globeUtils, useHandGestures
+    config/      api.js
+server/   # Express backend
+  index.js
+  uploads/   # stored .glb letter models
 ```
-alphabet-globe/
-├── server/          ← Express backend (port 5000)
-│   ├── index.js
-│   ├── .env
-│   └── uploads/     ← GLB files stored here
-└── client/          ← React frontend (port 3000)
-    └── src/
-        ├── components/
-        │   ├── GlobeView.js    ← 3D experience
-        │   └── AdminPanel.js   ← Upload manager
-        └── hooks/
-            └── useHandGestures.js  ← MediaPipe integration
-```
 
----
-
-## 🚀 Setup & Run
-
-### 1. Install dependencies
+## Run locally
 
 ```bash
 # Backend
 cd server
 npm install
+npm start   # Express server (default port 4000)
 
 # Frontend
 cd ../client
 npm install
+npm run dev # Vite dev server
 ```
 
-### 2. Start the backend
-```bash
-cd server
-npm start
-# → Running on http://localhost:5000
-```
+Set `UPLOAD_PASSWORD` in `server/.env` to protect model uploads (default: `alphabet@123`).
 
-### 3. Start the frontend
-```bash
-cd client
-npm start
-# → Opens http://localhost:3000
-```
-
----
-
-## 🔐 Admin Panel
-
-- Navigate to **Admin** tab in the top nav
-- Password: `alphabet@123`
-- Upload GLB files for any of the 26 letters
-- Files should be named `A.glb`, `B.glb`, etc. (or single-letter files)
-- Max file size: 50MB per file
-
----
-
-## 🖐️ Hand Gestures
-
-| Gesture | Action |
-|---------|--------|
-| ☝️ Point Left | Next letter |
-| ☝️ Point Right | Previous letter |
-| ✋ Open Palm | Stop / Pause auto-spin |
-| ✊ Fist | Start auto-spin |
-
-Gestures need to be held for ~12 frames (~0.4s) to trigger.
-
----
-
-## 🧩 Tech Stack
-
-- **Frontend**: React, Three.js, @react-three/fiber, @react-three/drei
-- **Gesture**: MediaPipe Hands (loaded from CDN)
-- **Backend**: Node.js, Express, Multer
-- **3D Layout**: Fibonacci sphere distribution
-
----
-
-## 🔧 Environment Variables (server/.env)
-
-```
-PORT=5000
-UPLOAD_PASSWORD=alphabet@123
-```
+> Demonstrated to 300+ students as an interactive alphabet-learning experience.
